@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idly Kadai </title>
+    <!-- Tailwind CSS upload modern css framework ithu redady made css kodukkum --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* css la google font link import panda*/
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            min-height: 100vh;
+        }
+
+        /* important color primary important color yellow ,button,header bar,hightlight background la use pandirukkom*/
+        .app-primary-bg { background-color: #FFC107;  }
+        .app-dark-bg { background-color: #000000;  }
+        .logo-text { font-family: 'Fredoka', cursive; }
+        
+        /* (App Frame) - */
+        .app-frame {
+            max-width: 420px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: white;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* login */
+        .login-bg {
+            /* image ID- */
+        background-image: url('C:\\Users\\aravi\\Downloads\\idly imge.jpg');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            position: relative;
+        }
+        /* order layer,image background irukkum athukku mela half transparent layer varum athukku mela "logina" text bright aa kaatum */
+        .login-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* order layer */
+        }
+        
+        /* food menu 2 column automatika uruvaaka */
+        .menu-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        /* card item backla white a kaatum*/
+        .food-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            transition: transform 0.1s;
+        }
+
+        /* Message Box message alert kodukkurathu Added to cart!”, “Payment Successful appdi solrathu*/
+        #message-box {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            position: fixed;
+            z-index: 100;
+        }
+        
+        /* Cart Screen Header style based on the image */
+        .cart-header-mini {
+            background-color: #374151; /* gray-700 */
+            border: 4px solid #FFC107; /* app-primary-bg (Yellow) */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-200">
+    
+
+    <!-- Message Box (Custom Alert) --><div id="message-box" class="hidden p-3 bg-green-600 text-white font-semibold rounded-lg shadow-xl transition-opacity duration-300"></div>
+
+    <!-- Main App Frame --><div class="app-frame" id="app">
+
+        <!-- 1. Login/OTP Screen --><section id="login-screen" class="login-bg relative">
+            <div class="login-overlay"></div>
+            
+            <div class="relative z-10 flex flex-col items-center justify-center h-full pt-10">
+                <div class="text-center mb-10">
+                    <img src="C:\Users\aravi\Downloads\logi idly chef.jpg" alt="Idly Kadai Chef Logo" class="mx-auto w-32 h-32 object-cover rounded-full border-4 border-yellow-500 shadow-xl">
+                    <h1 class="text-5xl font-extrabold text-yellow-500 logo-text mt-4 tracking-widest">Idly Kadai</h1>
+                </div>
+
+                <!-- Input Fields --><input type="tel" id="phone-number" placeholder="Phone Number" class="w-full text-center text-xl p-4 my-3 rounded-xl border-2 border-white focus:ring-4 focus:ring-yellow-500 focus:border-yellow-500 shadow-lg text-gray-800 placeholder-gray-500" value="9876543210">
+                <input type="text" id="otp" placeholder="OTP" class="w-full text-center text-xl p-4 my-3 rounded-xl border-2 border-white focus:ring-4 focus:ring-yellow-500 focus:border-yellow-500 shadow-lg text-gray-800 placeholder-gray-500" value="1234">
+                
+                <!-- Submit Button app.handle nama kodukkura details sari paathu menu pagekku poga vaikkum --><button onclick="App.handleLogin()" class="app-dark-bg text-white font-extrabold py-3 px-12 rounded-xl text-xl mt-6 hover:bg-gray-800 transition duration-300 shadow-lg w-full">
+                    Submit
+                </button>
+            </div>
+            
+            <!-- Footer Tagline --><p class="relative z-10 text-white text-center text-lg font-semibold mt-12 pb-4 tracking-wide">
+                Traditional and good feel home food
+            </p>
+        </section>
+
+        <!-- 2. Home/Menu Screen --><section id="home-screen" class="hidden">
+            <!-- Hero / Header Section --><div class="app-primary-bg p-6 pb-24 relative"> <!-- Adjusted pb for bottom food image position --><!-- App Header Bar --><div class="flex justify-between items-center mb-6">
+                    <!-- Hamburger Icon,ithula use pandirukka app.toogle menugurathu show or hide aaga --><div class="p-2 bg-white rounded-full shadow-lg cursor-pointer" onclick="App.toggleMenu()">
+                    <!-- svg ngarathu ready made Icon tailwind css la irunthu edukkurom -->    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                    </div>
+                    <h1 class="text-4xl font-extrabold text-gray-800 logo-text">Idly Kadai</h1>
+                    <!-- Dummy div for spacing if no icon on right ithu right side icon varathukku --><div class="w-6 h-6"></div> 
+                </div>
+
+                <!-- Search Bar --><div class="flex items-center bg-white p-3 rounded-full shadow-md mb-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    <input type="text" placeholder="Search" class="flex-grow focus:outline-none text-lg text-gray-800" onfocus="App.showAlert('The search function is not available in this demo.')">
+                </div>
+
+                <!-- Chef Logo and Tagline  --><div class="text-center mb-6"> 
+                    <img src="C:\Users\aravi\Downloads\logi idly chef.jpg" alt="Idly Kadai Chef Logo" class="mx-auto w-40 h-40 object-cover rounded-full border-4 border-white shadow-xl">
+                    <h2 class="text-4xl font-extrabold text-gray-800 leading-snug logo-text mt-4">
+                        Health <br><span class="text-red-700">Taste</span> is Food
+                    </h2>
+                </div>
+            </div>
+            
+            <!-- Food Plate Image (Placed here to overlap with yellow background) --><div class="w-full -mt-24 px-6 z-10 relative flex justify-center"> 
+                <img src="C:\Users\aravi\Downloads\search idly.png" alt="Dosa on a Plate" class="w-64 h-auto object-cover rounded-full border-4 border-white shadow-2xl">
+            </div>
+
+            <div class="py-10 px-6">
+                <!-- Button to navigate to Vegetarian Foods screen --><h2 class="text-3xl font-extrabold text-gray-800 text-center mb-6">All Foods</h2>
+                <div class="w-full text-center mt-8">
+                     <button onclick="App.showScreen('veg-screen')" class="app-primary-bg text-gray-800 font-extrabold py-3 px-12 rounded-full text-xl hover:bg-yellow-600 transition duration-300 shadow-lg">
+                        Vegetarian Foods
+                    </button>
+                </div>
+                
+                <!-- This is the original Select Button - only visible if items are in cart --><div class="w-full text-center mt-8">
+                    <button onclick="App.showScreen('cart-screen')" id="select-button" class="app-dark-bg text-white font-extrabold py-3 px-12 rounded-full text-xl hover:bg-gray-800 transition duration-300 shadow-lg hidden">
+                        Select
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 2.5. Vegetarian Foods Screen (New Screen) --><section id="veg-screen" class="hidden bg-white min-h-screen">
+             <!-- Yellow Header --><div class="app-primary-bg p-6 flex justify-between items-center">
+                <button onclick="App.showScreen('home-screen')" class="text-gray-800">
+                    <!-- Back Arrow --><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                </button>
+                <div class="flex items-center space-x-4">
+                     <h1 class="text-4xl font-extrabold text-gray-800 logo-text">Idly Kadai</h1>
+                </div>
+                <!-- Menu Icon --><div class="p-2 bg-white rounded-full shadow-lg cursor-pointer" onclick="App.toggleMenu()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                </div>
+            </div>
+
+            <!-- Food List Section (Menu) --><div class="py-10 px-6">
+                <h2 class="text-3xl font-extrabold text-gray-800 text-center mb-6">Vegetarian Foods</h2>
+                
+                <div id="menu-items-grid-veg" class="grid menu-grid gap-5">
+                    <!-- Menu items will be injected here by JavaScript --></div>
+                
+                <!-- Select Button --><div class="w-full text-center mt-8">
+                    <!-- Cart Select button --><button onclick="App.showScreen('cart-screen')" id="select-button-veg" class="app-dark-bg text-white font-extrabold py-3 px-12 rounded-full text-xl hover:bg-gray-800 transition duration-300 shadow-lg">
+                        Select
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. Cart / Bill Screen --><section id="cart-screen" class="hidden bg-gray-100 min-h-screen">
+            <!-- Yellow Header --><div class="app-primary-bg p-6 flex justify-between items-center">
+                <button onclick="App.showScreen('home-screen')" class="text-gray-800">
+                    <!-- Back Arrow --><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                </button>
+                <div class="flex items-center space-x-4">
+                     <h1 class="text-4xl font-extrabold text-gray-800 logo-text">Idly Kadai</h1>
+                </div>
+                <!-- Menu Icon --><div class="p-2 bg-white rounded-full shadow-lg cursor-pointer" onclick="App.toggleMenu()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                </div>
+            </div>
+
+            <div class="px-6 py-8">
+                <!-- Mini-Header for Cart  --><div class="flex items-center text-white rounded-t-xl p-4 cart-header-mini">
+                    <img src="C:\Users\aravi\Downloads\idly kadai\js\image\idly imge.jpg" alt="Idly Mini" class="w-16 h-16 object-cover rounded-md mr-4 border-2 border-white shadow-lg">
+                    <p class="text-3xl font-bold logo-text text-yellow-300 shadow-sm">PAYMENT</p>
+                    <img src="C:\Users\aravi\Downloads\logi idly chef.jpg" alt="Logo" class="w-12 h-12 rounded-full ml-auto border-4 border-white shadow-xl">
+                </div>
+                
+                <!-- Bill Details Card --><div class="bg-white p-6 rounded-b-xl shadow-lg">
+                    
+                    <!-- Items Summary --><div id="cart-items-list-bill">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-300">
+                            <span class="text-xl font-bold text-gray-800">Items</span>
+                            <span class="text-xl font-bold text-gray-800">₹</span>
+                        </div>
+                        
+                        <!-- Item list will be here (Includes dynamic and fixed item) --><div id="subtotal-items-placeholder">
+                            <!-- Dynamic and Fixed Item list goes here (Injected by JS) --></div>
+
+                        <!-- Subtotal Line (Total of all items - to match standard bill format) --><div class="flex justify-between items-center py-2 text-xl font-bold text-gray-800 border-y-2 border-dashed border-gray-400 my-2">
+                            <span>Subtotal</span>
+                            <span id="subtotal-calculated-price">₹ 0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Tax and Charges (matching PPT structure) --><div class="space-y-3 mt-4 text-xl">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">GST Tax</span>
+                            <span class="font-medium" id="gst-tax">₹ 2.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Delivery Charges</span>
+                            <span class="font-medium" id="delivery-charges">₹ 30.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Line --><div class="flex justify-between pt-4 mt-4 border-t-4 border-gray-800">
+                        <span class="text-3xl font-extrabold text-gray-900">Total</span>
+                        <span class="text-3xl font-extrabold text-gray-900" id="total-amount">₹ 52.00</span>
+                    </div>
+                </div>
+
+                <!-- Payment Button Section --><div class="mt-8">
+                    <!-- Pay Info Card --><div class="bg-gray-300 p-4 rounded-xl flex justify-between items-center shadow-inner mb-6">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl font-bold text-gray-800"></span>
+                            <img src="C:\Users\aravi\Downloads\Google_Pay_Logo.png" onerror="this.onerror=null; this.src='https://placehold.co/1200x1200/000000/ffffff?text=GPay'" alt="Google Pay" class="w-8 h-8">
+                        </div>
+                        <p class="text-3xl font-extrabold text-gray-900" id="pay-info-amount">PAY ₹ 52.00</p>
+                        <!-- Radio Button/Selection Indicator --><div class="w-8 h-8 border-4 border-gray-900 app-primary-bg rounded-full shadow-inner"></div>
+                    </div>
+                    
+                    <!-- Final Pay Button --><button id="final-pay-button" 
+                        onclick="App.checkout()"
+                        class="w-full app-dark-bg text-white font-extrabold py-5 rounded-xl text-2xl transition duration-300 shadow-xl">
+                        Pay
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. Sidebar Menu --><div id="sidebar-menu" class="fixed top-0 left-0 w-full h-full bg-black bg-opacity-70 hidden z-50 transition-opacity duration-300">
+            <div class="app-primary-bg w-2/3 h-full p-8 shadow-2xl">
+                <h2 class="text-4xl font-extrabold text-gray-800 logo-text mb-10">Menu</h2>
+                <nav class="space-y-8 text-2xl font-semibold text-gray-800">
+                    <a href="#" onclick="App.showScreen('home-screen'); App.toggleMenu();" class="flex items-center hover:text-red-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l-2-2m2 2l-7-7m7 7v10a1 1 0 01-1 1h-3"></path></svg>
+                        Home
+                    </a>
+                    <!-- Updated to navigate to veg-screen --><a href="#" onclick="App.showScreen('veg-screen'); App.toggleMenu();" class="flex items-center hover:text-red-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM12 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" /></svg>
+                        Foods (Veg)
+                    </a>
+                    <a href="#" onclick="App.showScreen('cart-screen'); App.toggleMenu();" class="flex items-center hover:text-red-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        Your Order
+                    </a>
+                    <a href="#" onclick="App.handleLogout()" class="flex items-center text-gray-600 hover:text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3v-3m6-10V4a3 3 0 00-3-3H6a3 3 0 00-3 3v3" /></svg>
+                        Logout
+                    </a>
+                </nav>
+            </div>
+            <div class="absolute top-0 right-0 w-1/3 h-full cursor-pointer" onclick="App.toggleMenu()"></div>
+        </div>
+
+    </div>
+
+    <!-- App Logic (JavaScript) --><script>
+   const IMAGE_PATHS = {
+  idly_3pcs: "C:\\Users\\aravi\\Downloads\\Screenshot 2025-10-27 140611.png",
+  dosa: "C:\\Users\\aravi\\Downloads\\dosa.jpg",
+  paneer: "C:\\Users\\aravi\\Downloads\\idly kadai\\js\\image\\paneer gravy.png",
+  vathakolanbu: "C:\\Users\\aravi\\Downloads\\idly kadai\\js\\image\\vathakolanbu.jpg",
+  poori: "C:\\Users\\aravi\\Downloads\\idly kadai\\js\\image\\poori.jpg",
+  pongal: "C:\\Users\\aravi\\Downloads\\idly kadai\\js\\image\\pongal.jpg",
+};
+
+
+let MENU_ITEMS = [
+  { id: 1, name: "Dosa", price: 50.00, image: IMAGE_PATHS.dosa, quantity: 0 },
+  { id: 2, name: "Idly (3 pcs)", price: 50.00, image: IMAGE_PATHS.idly_3pcs, quantity: 0 },
+  { id: 3, name: "Paneer Gravy", price: 50.00, image: IMAGE_PATHS.paneer, quantity: 0 },
+  { id: 4, name: "Vathakolanbu", price: 50.00, image: IMAGE_PATHS.vathakolanbu, quantity: 0 },
+  { id: 5, name: "Poori", price: 50.00, image: IMAGE_PATHS.poori, quantity: 0 },
+  { id: 6, name: "Pongal", price: 50.00, image: IMAGE_PATHS.pongal, quantity: 0 },
+];
+
+        
+        // Static Bill Items 
+        const STATIC_BILL = {
+            itemDescription: "Parcel charge",
+            itemPrice: 15.00,
+            gstTax: 2.00,
+            deliveryCharges: 30.00,
+        };
+        
+
+        // --- Core Application Logic ---
+
+        const App = {
+            init: () => {
+                App.renderMenu('menu-items-grid-veg'); // Only render to the new veg screen ithu screen la irukkura dosa idly image show pandum
+                App.updateBillDisplay();
+    
+                // App.showScreen('login-screen'); ithutha run pandumbothu enga irunthu run aagandu solrathu app.init
+                App.showScreen('login-screen');
+            
+                MENU_ITEMS.find(i => i.id === 1).quantity = 1; // 1 Dhosa
+                MENU_ITEMS.find(i => i.id === 2).quantity = 2; // 2 Idly 3pic
+                App.updateBillDisplay();
+            },
+            
+            
+            showScreen: (screenId) => {
+                const screens = ['login-screen', 'home-screen', 'veg-screen', 'cart-screen']; // Added veg-screen
+                screens.forEach(id => {
+                    const screen = document.getElementById(id);
+                    if (screen) {
+                        screen.classList.add('hidden');
+                        if (id === screenId) {
+                            screen.classList.remove('hidden');
+                            window.scrollTo(0, 0); 
+                        }
+                    }
+                });
+                if (screenId === 'cart-screen') {
+                    App.updateBillDisplay();
+                }
+                
+                //veg screen
+                if (screenId === 'veg-screen') {
+                    App.updateSelectButtonVisibility('select-button-veg');
+                } else if (screenId === 'home-screen') {
+                    // Home Screen 
+                    App.updateSelectButtonVisibility('select-button'); 
+                }
+            },
+            
+            // 
+            handleLogin: () => {
+                const phone = document.getElementById('phone-number').value.trim();
+                const otp = document.getElementById('otp').value.trim();
+                
+                if (phone === '' || otp === '') {
+                    App.showAlert('Invalid phone number or OTP. For demo, click Submit with the given values.');
+                    return;
+                }
+                
+                App.showAlert('Login successful! Redirecting to the menu.');
+                App.showScreen('home-screen');
+            },
+
+            // log out
+            handleLogout: () => {
+                 App.showAlert('Logging out...');
+                 App.toggleMenu();
+                 App.showScreen('login-screen');
+                 //card menu
+                 MENU_ITEMS.forEach(item => item.quantity = 0);
+                 App.updateBillDisplay();
+            },
+            
+        
+            renderMenu: (gridId) => {
+                const grid = document.getElementById(gridId);
+                if (!grid) return; 
+                
+                grid.innerHTML = MENU_ITEMS.map(item => `
+                    <div class="food-card flex flex-col overflow-hidden text-center cursor-pointer" onclick="App.addToCart(${item.id});">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-32 object-cover rounded-t-xl">
+                        <div class="p-3">
+                            <h3 class="text-lg font-semibold text-gray-800">${item.name}</h3>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-xl font-extrabold text-red-700">₹ ${item.price.toFixed(2)}</span>
+                                <button 
+                                    onclick="event.stopPropagation(); App.addToCart(${item.id});"
+                                    class="app-dark-bg text-white text-sm px-3 py-1 rounded-lg hover:bg-gray-800 transition duration-150">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // add cart items
+            addToCart: (itemId) => {
+                const item = MENU_ITEMS.find(i => i.id === itemId);
+                if (item) {
+                    item.quantity++;
+                    App.showAlert(`${item.name} Added to cart!(x${item.quantity})`);
+                    App.updateBillDisplay();
+                }
+            },
+            
+            // Select button
+            updateSelectButtonVisibility: (buttonId) => {
+                const button = document.getElementById(buttonId);
+                if (!button) return;
+                
+                const cartItems = MENU_ITEMS.filter(item => item.quantity > 0);
+                
+                if (cartItems.length === 0) {
+                    button.classList.add('hidden');
+                } else {
+                    button.classList.remove('hidden');
+                }
+            },
+
+            
+            updateBillDisplay: () => {
+                const cartItems = MENU_ITEMS.filter(item => item.quantity > 0);
+                const list = document.getElementById('subtotal-items-placeholder');
+                
+                // Updating the Select buttons on the Home Screen and Veg Screen.
+                App.updateSelectButtonVisibility('select-button');
+                App.updateSelectButtonVisibility('select-button-veg'); 
+                
+                if (!list) return;
+                
+                list.innerHTML = '';
+                
+                let subtotalDynamic = 0;
+                let itemsHtml = '';
+                
+                
+                if (cartItems.length === 0) {
+                    // If the item price is 0, display the message ‘Add item’
+                    if (STATIC_BILL.itemPrice === 0) {
+                        itemsHtml += `
+                            <div class="text-center py-4 text-gray-500 font-medium border-b border-dashed border-gray-300">
+                                Add more food items.
+                            </div>
+                        `;
+                    }
+                } else {
+                    // 1. Dynamic Items-include
+                    cartItems.forEach(item => {
+                        subtotalDynamic += item.price * item.quantity;
+                        itemsHtml += `
+                            <div class="flex justify-between items-center py-2 text-lg text-gray-800 border-b border-dashed border-gray-300">
+                                <div class="flex items-center">
+                                    <span class="text-xl font-medium w-6 text-center text-gray-600 mr-2">${item.quantity}x</span>
+                                    <p class="font-medium">${item.name}</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold">₹ ${(item.price * item.quantity).toFixed(2)}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                
+                if (STATIC_BILL.itemPrice > 0) {
+                    itemsHtml += `
+                        <div class="flex justify-between items-center py-2 text-lg text-gray-800 border-b border-dashed border-gray-300">
+                            <p class="font-medium">${STATIC_BILL.itemDescription}</p>
+                            <span class="font-bold">₹ ${STATIC_BILL.itemPrice.toFixed(2)}</span>
+                        </div>
+                    `;
+                }
+                
+                list.innerHTML = itemsHtml;
+                
+                
+                // finalSubtotal = Dynamic Items + Fixed Item price-total
+                const finalSubtotal = subtotalDynamic + STATIC_BILL.itemPrice;
+                const total = finalSubtotal + STATIC_BILL.gstTax + STATIC_BILL.deliveryCharges;
+
+                // Subtotal line-
+                const subtotalCalcPrice = document.getElementById('subtotal-calculated-price');
+                if (subtotalCalcPrice) {
+                    subtotalCalcPrice.textContent = `₹ ${finalSubtotal.toFixed(2)}`;
+                }
+
+                // Tax, Delivery 
+                document.getElementById('gst-tax').textContent = `₹ ${STATIC_BILL.gstTax.toFixed(2)}`;
+                document.getElementById('delivery-charges').textContent = `₹ ${STATIC_BILL.deliveryCharges.toFixed(2)}`;
+                document.getElementById('total-amount').textContent = `₹ ${total.toFixed(2)}`;
+                document.getElementById('pay-info-amount').textContent = `PAY ₹ ${total.toFixed(2)}`;
+            },
+            
+            //checkout payment done apdingratha solluthu)
+            checkout: () => {
+                const total = document.getElementById('total-amount').textContent;
+                App.showAlert(`Payment successful! ${total}. Thank you for your order!`);
+                
+            
+                MENU_ITEMS.forEach(item => item.quantity = 0);
+                App.updateBillDisplay();
+                App.showScreen('login-screen'); 
+            },
+
+            
+            showAlert: (message) => {
+                const messageBox = document.getElementById('message-box');
+                messageBox.textContent = message;
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('opacity-100', 'bg-green-600');
+               //3 nimisam aanathukkuapram alert hide aaganum 
+                setTimeout(() => {
+                    messageBox.classList.remove('opacity-100');
+                    messageBox.classList.add('hidden');
+                }, 3000);
+            },
+            
+            //toogle menungurathu sidebar menu open close aagarathukku
+            toggleMenu: () => {
+                const sidebar = document.getElementById('sidebar-menu');
+                sidebar.classList.toggle('hidden');
+            }
+        };
+
+        // app load aagumbothu auto start.
+        window.onload = App.init;
+    </script>
+</body>
+</html>
