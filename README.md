@@ -30,7 +30,8 @@ https://idlykadaiwebapp.netlify.app/
 
 ## 📸 Preview
 
-<img width="643" height="563" alt="Screenshot 2025-10-27 181342" src="https://github.com/user-attachments/assets/67aa3716-45c9-438d-b7f4-b96f9e61c262" />
+<img width="1424" height="434" alt="Screenshot 2025-10-27 174100" src="https://github.com/user-attachments/assets/b5fbb4ae-8679-456b-a450-4e3dc8b5c197" />
+
 
 
 
